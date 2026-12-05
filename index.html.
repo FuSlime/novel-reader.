@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novel Reader</title>
+<style>
+body {
+  margin: 0;
+  background: #f5f1e9;
+  color: #29251f;
+  font-family: Georgia, serif;
+}
+header {
+  padding: 18px;
+  background: #29251f;
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 22px;
+}
+h2 { text-align: center; }
+#content {
+  font-size: 19px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+button, select {
+  padding: 10px 14px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background: white;
+  color: #29251f;
+}
+.dark {
+  background: #171717;
+  color: #e8e3da;
+}
+.dark header { background: #080808; }
+.dark button, .dark select {
+  background: #333;
+  color: white;
+}
+</style>
+</head>
+<body>
+<header>
+  <h2>Novel Reader</h2>
+  <small>Không gian đọc truyện của bạn</small>
+</header>
+
+<main>
+  <div class="controls">
+    <button onclick="changeSize(-1)">A−</button>
+    <button onclick="changeSize(1)">A+</button>
+    <button onclick="toggleDark()">Sáng / Tối</button>
+  </div>
+
+  <h2 id="chapterTitle">Chương 1</h2>
+  <div id="content">Nội dung truyện sẽ được đặt ở đây.</div>
+
+  <div class="controls">
+    <button onclick="previous()">Chương trước</button>
+    <button onclick="next()">Chương sau</button>
+  </div>
+</main>
+
+<script>
+const chapters = [
+  {
+    title: "Chương 1",
+    content: "Nội dung chương 1 sẽ được thêm vào đây."
+  },
+  {
+    title: "Chương 2",
+    content: "Nội dung chương 2 sẽ được thêm vào đây."
+  }
+];
+
+let current = 0;
+let fontSize = 19;
+
+function showChapter() {
+  document.getElementById("chapterTitle").textContent =
+    chapters[current].title;
+  document.getElementById("content").textContent =
+    chapters[current].content;
+}
+
+function next() {
+  if (current < chapters.length - 1) {
+    current++;
+    showChapter();
+    window.scrollTo(0, 0);
+  }
+}
+
+function previous() {
+  if (current > 0) {
+    current--;
+    showChapter();
+    window.scrollTo(0, 0);
+  }
+}
+
+function changeSize(amount) {
+  fontSize += amount;
+  document.getElementById("content").style.fontSize =
+    fontSize + "px";
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+showChapter();
+</script>
+</body>
+</html>
