@@ -100,6 +100,16 @@ footer {
     <button onclick="toggleDark()">Sáng / Tối</button>
   </div>
 
+  <div class="chapter-search">
+  <input
+    type="text"
+    id="searchChapter"
+    placeholder="🔍 Tìm chương truyện..."
+    oninput="searchChapters()"
+  >
+  <div id="chapterList"></div>
+</div>
+
   <h2 id="chapterTitle"></h2>
 
   <div id="content"></div>
@@ -1446,7 +1456,37 @@ Cuộc đối đầu giữa hai bên bắt đầu trở nên căng thẳng hơn.
 
 let current = 0;
 let fontSize = 19;
+  
+function searchChapters() {
+  const keyword = document
+    .getElementById("searchChapter")
+    .value.toLowerCase();
 
+  const list = document.getElementById("chapterList");
+  list.innerHTML = "";
+
+  chapters.forEach((chapter, index) => {
+    if (chapter.title.toLowerCase().includes(keyword)) {
+      const item = document.createElement("div");
+
+      item.className = "chapter-item";
+      item.textContent = chapter.title;
+
+      item.onclick = function() {
+        current = index;
+        showChapter();
+
+        document.getElementById("searchChapter").value = "";
+        list.innerHTML = "";
+
+        window.scrollTo(0, 0);
+      };
+
+      list.appendChild(item);
+    }
+  });
+}
+  
 function showChapter() {
   document.getElementById("chapterTitle").textContent =
     chapters[current].title;
