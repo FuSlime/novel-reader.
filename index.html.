@@ -4,60 +4,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novel Reader</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #f5f1e9;
-  color: #29251f;
+  background: #f4efe6;
+  color: #302b25;
   font-family: Georgia, serif;
+  transition: .2s;
 }
+
 header {
-  padding: 18px;
-  background: #29251f;
+  background: #302b25;
   color: white;
   text-align: center;
+  padding: 25px 12px;
   font-family: Arial, sans-serif;
 }
+
+header h1 { margin: 0 0 8px; }
+
 main {
-  max-width: 760px;
-  margin: auto;
-  padding: 22px;
+  max-width: 780px;
+  margin: 30px auto;
+  padding: 25px;
 }
-h2 { text-align: center; }
-#content {
-  font-size: 19px;
-  line-height: 1.9;
-  white-space: pre-wrap;
-}
+
 .controls {
   display: flex;
   justify-content: center;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 10px;
   margin: 20px 0;
 }
-button, select {
-  padding: 10px 14px;
-  border: 1px solid #aaa;
+
+button {
+  padding: 11px 17px;
+  border: 1px solid #b9ad9b;
   border-radius: 8px;
-  background: white;
-  color: #29251f;
+  background: #fffaf2;
+  color: #302b25;
+  cursor: pointer;
+  font-size: 15px;
 }
+
+button:hover { opacity: .8; }
+
+#chapterTitle {
+  text-align: center;
+  margin: 35px 0;
+}
+
+#content {
+  font-size: 19px;
+  line-height: 2;
+  white-space: pre-wrap;
+  min-height: 200px;
+}
+
 .dark {
-  background: #171717;
-  color: #e8e3da;
+  background: #191919;
+  color: #e8e1d5;
 }
+
 .dark header { background: #080808; }
-.dark button, .dark select {
+
+.dark button {
   background: #333;
   color: white;
+  border-color: #555;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  opacity: .6;
+  font-family: Arial, sans-serif;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <h2>Novel Reader</h2>
-  <small>Không gian đọc truyện của bạn</small>
+  <h1>Novel Reader</h1>
+  <div>Không gian đọc truyện của bạn</div>
 </header>
 
 <main>
@@ -67,14 +100,17 @@ button, select {
     <button onclick="toggleDark()">Sáng / Tối</button>
   </div>
 
-  <h2 id="chapterTitle">Chương 1</h2>
-  <div id="content">Nội dung truyện sẽ được đặt ở đây.</div>
+  <h2 id="chapterTitle"></h2>
+
+  <div id="content"></div>
 
   <div class="controls">
-    <button onclick="previous()">Chương trước</button>
-    <button onclick="next()">Chương sau</button>
+    <button onclick="previous()">← Chương trước</button>
+    <button onclick="next()">Chương sau →</button>
   </div>
 </main>
+
+<footer>Novel Reader · Enjoy your story</footer>
 
 <script>
 const chapters = [
@@ -94,6 +130,7 @@ let fontSize = 19;
 function showChapter() {
   document.getElementById("chapterTitle").textContent =
     chapters[current].title;
+
   document.getElementById("content").textContent =
     chapters[current].content;
 }
@@ -115,7 +152,7 @@ function previous() {
 }
 
 function changeSize(amount) {
-  fontSize += amount;
+  fontSize = Math.max(12, Math.min(36, fontSize + amount));
   document.getElementById("content").style.fontSize =
     fontSize + "px";
 }
@@ -126,5 +163,6 @@ function toggleDark() {
 
 showChapter();
 </script>
+
 </body>
 </html>
